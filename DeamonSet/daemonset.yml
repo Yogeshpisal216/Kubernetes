@@ -1,0 +1,22 @@
+#one pod will running on every node after node is creating and node will remove pod will automaticaly delete.
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nginx-daemonset
+  labels:
+    app: nginx
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx-container
+        image: httpd
+        ports:
+        - containerPort: 80

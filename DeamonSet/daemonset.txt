@@ -1,0 +1,7 @@
+--> kubectl get deamonset
+
+--> kubectl describe deamonset name
+
+--> kubectl get pod
+
+--> kubectl delete deamonset name

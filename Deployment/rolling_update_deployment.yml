@@ -1,0 +1,34 @@
+#Create new pods with the updated version, waits until they are ready, then termininates old pods step by step until all Pods run the new version.
+
+apiVersion : apps/v1
+kind : Deployment
+
+metadata :
+  name : rolling-update
+  labels :
+    name : my-pod
+
+spec :
+  replicas : 2
+
+  strategy:
+    type : RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+      
+  selector :
+    matchLabels :
+      name : my-pod
+
+  template :
+    metadata :
+      labels :
+        name : my-pod
+  
+    spec :
+      containers :
+        - name : cont1
+          image:  httpd
+          ports :
+            - containerPort : 80

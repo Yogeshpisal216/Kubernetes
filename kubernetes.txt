@@ -1,0 +1,30 @@
+*Kubernetes object and it's types.
+
+1)Pod
+
+2)ReplicaSet
+
+#Deployment for Stateless application.
+3)Deployment --> 1)Rolling update deployment
+                2)blue-gree deployment
+                3)Canary deployment
+
+4)Service --> 1)ClusterIP
+             2)NodePort
+             3)LoadBalancer
+
+5)Volumes --> 1)Persistent Volume(PV)
+             2)Persistent Volume Claim(PVC)
+
+6)Healthchek and Probe  --> 1)Liveness Probe
+                           2)Readiness Probe
+                           3)Startup Probe
+
+7)ConfigMap & Secret
+
+8)DaemonSet
+
+9)Namespace
+
+#Deployment for StateFull application.
+10)StatefulSet

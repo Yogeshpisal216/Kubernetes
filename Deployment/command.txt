@@ -1,0 +1,27 @@
+--> kubectl get deployment
+
+--> kubectl get deployment -o wide
+
+--> kubectl describe deployment deployment_name 
+
+--> kubectl scale deployment deployment_name --replicas=2
+
+--> kubectl autoscale deployment deployment_name --min=2 --max=10 --cpu-percent=70
+
+--> kubectl edit deployment deployment_name
+
+--> kubectl set image deployment/deployment_name cont_name=nginx:latest
+
+--> kubectl set env deployment/deployment_name ENV=production
+
+--> kubectl rollout status deployment deployment_name
+
+--> kubectl rollout history deployment deployment_name
+
+--> kubectl rollout undo deployment deployment_name
+
+--> kubectl rollout undo deployment deployment_name --to-revision=2
+
+--> kubectl rollout restart deployment deployment_name
+
+--> kubectl delete deployment deployment_name

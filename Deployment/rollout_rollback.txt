@@ -1,0 +1,11 @@
+kubectl rollout status deployment/pod
+
+kubectl rollout history deployment/pod
+
+kubectl rollout history deployment/pod --revision=2
+
+kubectl set image deployment/pod_name cont_name=nginx:latest
+
+kubectl set env deployment/pod_name
+
+kubectl rollout undo deployment/pod_name

@@ -1,0 +1,55 @@
+#For canary deployment create two deployment like V1(Old), V2(New). We need to trasfer all trafic to the V2 version. Increase replicas to V2 version then check all replicas work properly if it's running properly, then reduce replicas of V1 and do trasfer all traffic to V2 like this. 
+
+#V1(10 Replicas) --> 100% traffic  -  V2(00 Replicas) --> 0% traffic
+#V1(05 Replicas) --> 50% traffic   -  V2(05 Replicas) --> 50% traffic
+#V1(00 Replicas) --> 0% traffic    -  V3(10 Replicas) --> 100% traffic
+
+apiVersion : apps/v1
+kind : Deployment
+
+metadata :
+  name : my-canary-first
+
+spec :
+  replicas : 0
+  selector :
+    matchLabels :
+      name : pod-l
+      track : first 
+  
+  template :
+    metadata :
+      labels :
+        name : pod-l
+        track : first
+    spec :
+      containers:
+        - name :  cont1
+          image:  nginx:latest
+          
+---
+
+apiVersion : apps/v1
+kind : Deployment
+
+metadata :
+  name : my-canary-second
+
+spec :
+  replicas : 10
+  selector :
+    matchLabels :
+      name : pod-l
+      track : second
+  
+  template :
+    metadata :
+      labels :
+        name : pod-l
+        track : second
+    spec :
+      containers:
+        - image:  httpd
+          name :  cont1
+    
+

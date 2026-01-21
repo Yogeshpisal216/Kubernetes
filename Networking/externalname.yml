@@ -1,0 +1,17 @@
+kind : Service
+apiVersion : v1
+
+metadata :
+  name : demoservice
+
+spec :
+  type : ExternalName
+  ExternalName : www.example.com
+  selector :
+    name : my-pod1
+  ports:
+    - port : 80
+      targetPort : 80
+
+
+

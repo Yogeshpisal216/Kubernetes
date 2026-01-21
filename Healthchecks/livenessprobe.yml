@@ -1,0 +1,78 @@
+#Liveness Probe Using HTTP.
+
+apiVersion: v1
+kind : Pod
+
+metadata :
+  name:  health-pod
+  labels :
+    name : h-label
+spec :
+  containers:
+    - image :  nginx:latest
+      name  :  health-pod
+      ports:
+        - containerPort : 80
+      
+      livenessProbe :
+
+        httpGet :
+          path : /
+          port : 80
+      
+        initialDelaySeconds : 10
+        periodSeconds : 10
+
+---
+
+#Liveness Probe Using TCP.
+
+apiVersion: v1
+kind : Pod
+
+metadata :
+  name:  health-pod1
+  labels :
+    name : h-label
+spec :
+  containers:
+    - image :  nginx:latest
+      name  :  health-pod1
+      ports:
+        - containerPort : 80
+      
+      livenessProbe :
+
+        tcpSocket :
+          port : 8080
+      
+        initialDelaySeconds : 10
+        periodSeconds : 10
+
+---
+
+#Liveness Probe Using Command(Exec).
+
+apiVersion: v1
+kind : Pod
+
+metadata :
+  name:  health-pod2
+  labels :
+    name : h-label
+spec :
+  containers:
+    - image :  nginx:latest
+      name  :  health-pod2
+      ports:
+        - containerPort : 80
+      
+      livenessProbe :
+
+        exec :
+          command :
+          - cat
+          - /tmp/healthy
+
+        initialDelaySeconds : 10
+        periodSeconds : 10

@@ -1,0 +1,113 @@
+--> minikube start
+
+--> minikube stop
+
+--> minikube ip
+
+--> minikube service service_name
+
+--------------------------------------------------------------------------------------------------------------
+
+--> kubectl apply -f pod_name
+
+--> kubectl get pod
+
+--> kubectl get pod -A
+
+--> kubectl get pod -w
+
+--> kubectl get pod -o wide
+
+--> kubectl describe pod pod_name
+
+--> kubectl logs pod_name
+
+--> kubectl logs pod_name -c cont_name
+
+--> kubectl exec -it pod_name -- /bin/bash
+
+--> kubectl exec -it pod_name -c cont_name -- /bin/bash
+
+--> kubectl get pod --show-labels   #View
+
+--> kubectl get pod -l app=nginx   #Filter
+
+--> kubectl label pod pod_name env=dev  #Add
+
+--> kubectl label pod pod_name env=dev  #Remove
+
+--> kubectl port-forward pod/pod_name 8080:80
+
+--> kubectl delete pod pod_name
+
+--------------------------------------------------------------------------------------------------------------
+--> kubectl get rs
+
+--> kubectl get rs -o wide
+
+--> kubectl describe rs  rs_name
+
+--> kubectl scale rs rs_name --replicas=2
+
+--> kubectl edit rs rs_name
+
+--> kubectl delete rs rs_name
+
+--------------------------------------------------------------------------------------------------------------
+
+--> kubectl get deployment
+
+--> kubectl get deployment -o wide
+
+--> kubectl describe deployment deployment_name 
+
+--> kubectl scale deployment deployment_name --replicas=2
+
+--> kubectl autoscale deployment deployment_name --min=2 --max=10 --cpu-percent=70
+
+--> kubectl edit deployment deployment_name
+
+--> kubectl set image deployment/deployment_name cont_name=nginx:latest
+
+--> kubectl set env deployment/deployment_name ENV=production
+
+--> kubectl rollout status deployment deployment_name
+
+--> kubectl rollout history deployment deployment_name
+
+--> kubectl rollout undo deployment deployment_name
+
+--> kubectl rollout undo deployment deployment_name --to-revision=2
+
+--> kubectl rollout restart deployment deployment_name
+
+--> kubectl delete deployment deployment_name
+
+--------------------------------------------------------------------------------------------------------------
+
+--> watch kubectl get pod
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,47 @@
+#Firstly, we can deploy green new version after it working sussesfully then, we can convert all traffic blue(old) to green(new) version using service.
+
+
+apiVersion : apps/v1
+kind : Deployment
+
+metadata :
+  name : pod-green
+  labels :
+    name : my-pod
+    version : green
+
+spec :
+  replicas : 2
+  selector :
+    matchLabels :
+      name : my-pod
+      version : green
+
+  template :
+    metadata :
+      labels :
+        name : my-pod
+        version : green
+  
+    spec :
+      containers :
+        - name : cont1
+          image:  httpd
+
+---
+
+kind : Service
+apiVersion : v1
+
+metadata :
+  name : my-service
+
+spec :
+  type : NodePort
+  selector :
+    name : my-pod
+    version : green
+  ports:
+    - port : 80
+      targetPort : 80
+      nodePort : 30080

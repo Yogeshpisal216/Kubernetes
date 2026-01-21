@@ -1,0 +1,27 @@
+apiVersion : apps/v1
+kind : ReplicaSet
+
+metadata :
+  name : podman
+  labels :
+    name : podman
+
+spec :
+  replicas : 2
+  selector :
+    matchLabels :
+      name : podman
+
+  template :
+    metadata :
+      labels :
+        name : podman
+
+    spec :
+      containers :
+        - name : cont1
+          image : yogi2112/nginx:latest
+          ports :
+            - containerPort : 5000
+
+

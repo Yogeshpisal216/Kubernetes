@@ -1,0 +1,33 @@
+apiVersion : apps/v1
+kind : Deployment
+
+metadata : 
+  name : my-config-mount
+
+spec :
+  replicas : 1
+  selector :
+    matchLabels :
+      name : conf-test
+    
+  template :
+    metadata :
+      labels :
+        name : conf-test
+
+    spec :
+      containers:
+        - image: nginx
+          name:  my-cont
+          ports :
+            - containerPort : 80
+          
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config  # Path where the volume will be mounted in the container
+      volumes:
+        - name: config-volume
+          configMap:
+            name: myapp
+
+#This is the mount point that way we can see this conf data as mentioned path.

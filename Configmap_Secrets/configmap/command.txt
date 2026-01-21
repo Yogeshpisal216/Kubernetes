@@ -1,0 +1,7 @@
+-->kubectl create configmap config-name --from-file=file-name
+
+-->kubectl get configmap config-name
+
+-->kubectl describe configmap config-name
+
+-->kubectl delete configmap config-name

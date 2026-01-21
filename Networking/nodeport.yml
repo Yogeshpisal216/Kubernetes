@@ -1,0 +1,17 @@
+kind : Service
+apiVersion : v1
+
+metadata :
+  name : my-service
+
+spec :
+  type : NodePort
+  selector :
+    name : my-pod
+  ports:
+    - port : 6000
+      targetPort : 6000
+      nodePort : 30080
+
+
+
